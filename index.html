@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balance UI</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #4f46e5, #3b82f6);
+      padding: 16px;
+    }
+
+    .card {
+      background: #fff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .balance {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .balance h2 {
+      margin: 0;
+      color: #6b7280;
+      font-size: 1rem;
+    }
+
+    .balance p {
+      margin: 8px 0 0;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #111827;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #3b82f6;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.1s ease, opacity 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .deposit {
+      background: #16a34a;
+    }
+
+    .withdraw {
+      background: #dc2626;
+    }
+
+    .error-message {
+      color: #dc2626;
+      font-size: 0.9rem;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .balance p {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="balance">
+      <h2>Current Balance</h2>
+      <p id="balance">₹0.00</p>
+    </div>
+
+    <div class="input-group">
+      <input type="number" id="amount" placeholder="Enter amount" />
+    </div>
+
+    <div class="buttons">
+      <button class="deposit" onclick="deposit()">Deposit</button>
+      <button class="withdraw" onclick="withdraw()">Withdraw</button>
+    </div>
+
+    <div class="error-message" id="error-message"></div>
+  </div>
+
+  <script>
+    let balance = 0;
+
+    function updateBalance() {
+      document.getElementById("balance").textContent = `₹${balance.toFixed(2)}`;
+      document.getElementById("error-message").textContent = ''; // Clear error message after transaction
+    }
+
+    function deposit() {
+      const amount = Number(document.getElementById("amount").value);
+      if (isNaN(amount) || amount <= 0) {
+        showError("Please enter a valid deposit amount.");
+        return;
+      }
+
+      balance += amount;
+      updateBalance();
+      document.getElementById("amount").value = "";
+    }
+
+    function withdraw() {
+      const amount = Number(document.getElementById("amount").value);
+      if (isNaN(amount) || amount <= 0) {
+        showError("Please enter a valid withdrawal amount.");
+        return;
+      }
+
+      if (amount > balance) {
+        showError("Insufficient balance.");
+        return;
+      }
+
+      balance -= amount;
+      updateBalance();
+      document.getElementById("amount").value = "";
+    }
+
+    function showError(message) {
+      document.getElementById("error-message").textContent = message;
+    }
+  </script>
+
+</body>
+</html>
